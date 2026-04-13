@@ -6,7 +6,7 @@
 graph TD
     User["Người dùng (Browser)"]
     NextJS["Next.js 14\n(Vercel)"]
-    DOTNET[".NET 8 Web API\n(Docker / VPS)"]
+    DOTNET[".NET 10 Web API\n(Docker / VPS)"]
     PG["PostgreSQL\n(Supabase / Neon)"]
     Redis["Redis Cache\n(Upstash / self-hosted)"]
     PartnerAPI["Partner API\n(Tra cứu phạt nguội)"]
@@ -25,7 +25,7 @@ graph TD
 | Component | Công nghệ | Vai trò |
 |---|---|---|
 | **Frontend** | Next.js 14 (App Router) | SSR/SSG, render giao diện, SEO |
-| **Backend API** | .NET 8 ASP.NET Core | Business logic, xác thực, tổng hợp dữ liệu |
+| **Backend API** | .NET 10 ASP.NET Core (Clean Architecture) | Business logic, xác thực, tổng hợp dữ liệu |
 | **Database** | PostgreSQL (managed) | Lưu trữ users, lịch sử tra cứu, blog, affiliate |
 | **Cache** | Redis | Cache kết quả tra cứu (TTL 1 giờ), giảm tải partner API |
 | **Partner API** | Third-party HTTP API | Nguồn dữ liệu phạt nguội chính thức |

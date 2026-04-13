@@ -1,5 +1,7 @@
 # Infrastructure Setup Implementation Plan
 
+> **⚠️ NOTE:** Plan này đã được superseded bởi `2026-04-13-be-source-base.md`. Source base đã được build với Clean Architecture 4 layers (.NET 10, solution name: TrafficVioCheck). Tham khảo plan đó thay vì plan này.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Setup toàn bộ project skeleton, database, local dev environment, và CI/CD cơ bản cho hệ thống tra cứu phạt nguội.

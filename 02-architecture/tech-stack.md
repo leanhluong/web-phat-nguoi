@@ -18,13 +18,15 @@
 
 | Công nghệ | Phiên bản | Lý do chọn |
 |---|---|---|
-| **.NET** | 8 (LTS) | Hiệu năng cao, cross-platform, team quen, LTS đến 2026 |
-| **ASP.NET Core Web API** | 8.x | RESTful API, minimal API hoặc controller-based, built-in DI |
-| **Entity Framework Core** | 8.x | ORM chính thức, migrations, LINQ queries, Npgsql provider |
+| **.NET** | 10 | Hiệu năng cao, cross-platform, team quen, phiên bản mới nhất |
+| **ASP.NET Core Web API** | 10.x | RESTful API, controller-based, built-in DI |
+| **Entity Framework Core** | 10.x | ORM chính thức, migrations, LINQ queries, Npgsql provider |
 | **MediatR** | 12.x | CQRS pattern, tách biệt command/query, dễ add behaviors (logging, validation) |
 | **FluentValidation** | 11.x | Validation logic tách khỏi controller, tái sử dụng được |
-| **AutoMapper** | 12.x | Map Entity → DTO tự động, giảm boilerplate |
+| **Mapster** | 10.x | Map Entity → DTO, hiệu năng cao hơn AutoMapper, không cần profile |
 | **Serilog** | 3.x | Structured logging, sink vào console + file + Seq |
+| **Hangfire** | 1.x | Background jobs & recurring jobs (thông báo subscription theo biển số) |
+| **Scalar** | 2.x | API docs thay thế Swagger UI, tích hợp tốt với .NET 10 OpenAPI |
 
 ### Database & Storage
 
@@ -174,24 +176,23 @@
 ### Core ASP.NET
 
 ```xml
-<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="8.*" />
-<PackageReference Include="Swashbuckle.AspNetCore" Version="6.*" />
+<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.*" />
+<PackageReference Include="Scalar.AspNetCore" Version="2.*" />
 ```
 
 ### ORM & Database
 
 ```xml
-<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.*" />
-<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.*" />
-<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.*" />
-<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.*" />
+<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.*" />
+<PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.*" />
+<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.*" />
 ```
 
 ### Auth
 
 ```xml
-<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.*" />
-<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.*" />
+<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.*" />
+<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.*" />
 ```
 
 ### Application Layer
@@ -199,14 +200,23 @@
 ```xml
 <PackageReference Include="MediatR" Version="12.*" />
 <PackageReference Include="FluentValidation.AspNetCore" Version="11.*" />
-<PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.*" />
+<PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.*" />
+<PackageReference Include="Mapster" Version="10.*" />
+<PackageReference Include="MapsterMapper" Version="10.*" />
 ```
 
 ### Cache & Messaging
 
 ```xml
 <PackageReference Include="StackExchange.Redis" Version="2.*" />
-<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.*" />
+<PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="10.*" />
+```
+
+### Background Jobs
+
+```xml
+<PackageReference Include="Hangfire.AspNetCore" Version="1.*" />
+<PackageReference Include="Hangfire.PostgreSql" Version="1.*" />
 ```
 
 ### Logging
@@ -224,14 +234,14 @@
 <PackageReference Include="xunit.runner.visualstudio" Version="2.*" />
 <PackageReference Include="Moq" Version="4.*" />
 <PackageReference Include="FluentAssertions" Version="6.*" />
-<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.*" />
+<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.*" />
 <PackageReference Include="coverlet.collector" Version="6.*" />
 ```
 
 ### Monitoring
 
 ```xml
-<PackageReference Include="Sentry.AspNetCore" Version="4.*" />
+<PackageReference Include="Sentry.AspNetCore" Version="6.*" />
 ```
 
 ---
@@ -243,7 +253,7 @@
 | Tool | Phiên bản |
 |---|---|
 | Node.js | 20 LTS |
-| .NET SDK | 8.0 |
+| .NET SDK | 10.0 |
 | Docker Desktop | 4.x |
 | Git | 2.x |
 | VS Code | latest |
