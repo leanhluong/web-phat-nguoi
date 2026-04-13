@@ -1,0 +1,10 @@
+namespace TrafficVioCheck.Domain.Entities;
+
+public class BlogCategory
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Name { get; set; } = string.Empty;
+    public string Slug { get; set; } = string.Empty;
+
+    public List<BlogPost> Posts { get; set; } = [];
+}
