@@ -1,0 +1,114 @@
+<h2>Kiến trúc hệ thống — Phạt Nguội Web</h2>
+<p class="subtitle">Option A: Next.js + .NET API — có lộ trình migrate microservice</p>
+
+<div class="section">
+  <h3>🔵 Phase 1 — MVP (monolith API)</h3>
+  <div style="font-family:monospace;font-size:13px;background:#1e1e2e;color:#cdd6f4;padding:20px;border-radius:8px;line-height:2">
+    <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+
+      <div style="background:#313244;padding:12px 16px;border-radius:8px;min-width:160px">
+        <div style="color:#89b4fa;font-weight:bold;margin-bottom:8px">🌐 Frontend</div>
+        <div style="color:#a6e3a1;font-size:12px">Next.js (App Router)</div>
+        <div style="color:#cdd6f4;font-size:11px;margin-top:4px">• SSR/SSG cho SEO</div>
+        <div style="color:#cdd6f4;font-size:11px">• Trang tra cứu</div>
+        <div style="color:#cdd6f4;font-size:11px">• Trang kết quả</div>
+        <div style="color:#cdd6f4;font-size:11px">• Blog / Content</div>
+        <div style="color:#cdd6f4;font-size:11px">• Affiliate widgets</div>
+        <div style="color:#cdd6f4;font-size:11px">• QC Banners</div>
+      </div>
+
+      <div style="display:flex;align-items:center;font-size:20px;padding-top:30px">→</div>
+
+      <div style="background:#313244;padding:12px 16px;border-radius:8px;min-width:180px">
+        <div style="color:#f38ba8;font-weight:bold;margin-bottom:8px">⚙️ Backend</div>
+        <div style="color:#fab387;font-size:12px">.NET 8 Web API</div>
+        <div style="color:#cdd6f4;font-size:11px;margin-top:4px">• TraCuuService</div>
+        <div style="color:#cdd6f4;font-size:11px">• UserService</div>
+        <div style="color:#cdd6f4;font-size:11px">• NotificationService</div>
+        <div style="color:#cdd6f4;font-size:11px">• BlogService</div>
+        <div style="color:#cdd6f4;font-size:11px">• AffiliateService</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;padding-top:10px;align-items:center">
+        <div style="font-size:14px">→ DB</div>
+        <div style="font-size:14px">→ API</div>
+        <div style="font-size:14px">→ Cache</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:#1e3a5f;padding:10px 14px;border-radius:8px;min-width:150px">
+          <div style="color:#89dceb;font-size:12px;font-weight:bold">🗄️ PostgreSQL</div>
+          <div style="color:#cdd6f4;font-size:11px">Users, history, blog, clicks</div>
+        </div>
+        <div style="background:#3d1e3a;padding:10px 14px;border-radius:8px;min-width:150px">
+          <div style="color:#cba6f7;font-size:12px;font-weight:bold">🔌 Partner API</div>
+          <div style="color:#cdd6f4;font-size:11px">Tra cứu phạt nguội</div>
+        </div>
+        <div style="background:#1e3a2a;padding:10px 14px;border-radius:8px;min-width:150px">
+          <div style="color:#a6e3a1;font-size:12px;font-weight:bold">⚡ Redis Cache</div>
+          <div style="color:#cdd6f4;font-size:11px">Cache kết quả tra cứu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>🟢 Phase 2 — Microservice migration (khi scale)</h3>
+  <div style="font-family:monospace;font-size:12px;background:#1e1e2e;color:#cdd6f4;padding:20px;border-radius:8px;line-height:1.8">
+    <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
+
+      <div style="background:#313244;padding:10px 14px;border-radius:8px;min-width:130px">
+        <div style="color:#89b4fa;font-size:12px;font-weight:bold">🌐 Next.js</div>
+        <div style="color:#6c7086;font-size:11px">(không đổi)</div>
+      </div>
+
+      <div style="display:flex;align-items:center;font-size:18px;padding-top:18px">→</div>
+
+      <div style="background:#45475a;padding:10px 14px;border-radius:8px;min-width:130px;border:1px solid #fab387">
+        <div style="color:#fab387;font-size:12px;font-weight:bold">🔀 API Gateway</div>
+        <div style="color:#cdd6f4;font-size:11px">Nginx / YARP</div>
+        <div style="color:#cdd6f4;font-size:11px">Auth / Rate limit</div>
+      </div>
+
+      <div style="display:flex;align-items:center;font-size:18px;padding-top:18px">→</div>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="background:#1e3a5f;padding:8px 12px;border-radius:6px;font-size:11px;border-left:3px solid #89b4fa">
+          <span style="color:#89b4fa">tra-cuu-service</span> (.NET)
+        </div>
+        <div style="background:#1e3a5f;padding:8px 12px;border-radius:6px;font-size:11px;border-left:3px solid #a6e3a1">
+          <span style="color:#a6e3a1">user-service</span> (.NET)
+        </div>
+        <div style="background:#1e3a5f;padding:8px 12px;border-radius:6px;font-size:11px;border-left:3px solid #f38ba8">
+          <span style="color:#f38ba8">notification-service</span> (.NET)
+        </div>
+        <div style="background:#1e3a5f;padding:8px 12px;border-radius:6px;font-size:11px;border-left:3px solid #cba6f7">
+          <span style="color:#cba6f7">blog-service</span> (.NET / CMS)
+        </div>
+      </div>
+
+    </div>
+    <div style="margin-top:12px;color:#585b70;font-size:11px">
+      💡 Mỗi service có DB riêng • Giao tiếp qua REST hoặc message queue (RabbitMQ)
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Deploy stack</h3>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <div style="background:#313244;padding:10px 16px;border-radius:8px;font-size:12px;color:#a6e3a1">
+      ▲ Vercel <span style="color:#585b70">(Next.js)</span>
+    </div>
+    <div style="background:#313244;padding:10px 16px;border-radius:8px;font-size:12px;color:#89b4fa">
+      🐳 Docker + VPS <span style="color:#585b70">(.NET API)</span>
+    </div>
+    <div style="background:#313244;padding:10px 16px;border-radius:8px;font-size:12px;color:#fab387">
+      🐘 Supabase / Neon <span style="color:#585b70">(PostgreSQL)</span>
+    </div>
+    <div style="background:#313244;padding:10px 16px;border-radius:8px;font-size:12px;color:#f38ba8">
+      📧 Resend / SendGrid <span style="color:#585b70">(Email)</span>
+    </div>
+  </div>
+</div>
