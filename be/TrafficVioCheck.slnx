@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TrafficVioCheck.Application/TrafficVioCheck.Application.csproj" />
+    <Project Path="src/TrafficVioCheck.Domain/TrafficVioCheck.Domain.csproj" />
+    <Project Path="src/TrafficVioCheck.Infrastructure/TrafficVioCheck.Infrastructure.csproj" />
+    <Project Path="src/TrafficVioCheck.WebApi/TrafficVioCheck.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TrafficVioCheck.Application.Tests/TrafficVioCheck.Application.Tests.csproj" />
+    <Project Path="tests/TrafficVioCheck.WebApi.Tests/TrafficVioCheck.WebApi.Tests.csproj" />
+  </Folder>
+</Solution>
